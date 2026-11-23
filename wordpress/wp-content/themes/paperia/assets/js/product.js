@@ -41,7 +41,13 @@
       next = max;
     }
 
-    input.value = String(next);
+    var nextValue = String(next);
+
+    if (input.value === nextValue) {
+      return;
+    }
+
+    input.value = nextValue;
     input.dispatchEvent(new Event('change', { bubbles: true }));
   });
 })();

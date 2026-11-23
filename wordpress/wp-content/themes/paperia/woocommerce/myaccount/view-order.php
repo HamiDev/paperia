@@ -9,16 +9,24 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$notes = $order->get_customer_order_notes();
+$notes              = $order->get_customer_order_notes();
+$paperia_item_count = $order->get_item_count() - $order->get_item_count_refunded();
 ?>
 
 <div class="paperia-account-view-order">
-	<a class="paperia-account-back" href="<?php echo esc_url( wc_get_account_endpoint_url( 'orders' ) ); ?>">
-		<span class="paperia-account-back__icon icon-ArrowRight" aria-hidden="true"></span>
-		<?php esc_html_e( 'بازگشت به سفارش‌ها', 'paperia' ); ?>
-	</a>
+	<div class="paperia-order-toolbar">
+		<p class="paperia-order-toolbar__count">
+			<span class="paperia-order-toolbar__count-value"><?php echo esc_html( number_format_i18n( $paperia_item_count ) ); ?></span>
+			<?php esc_html_e( 'کالا', 'paperia' ); ?>
+		</p>
 
-	<p class="paperia-account-view-order__status">
+		<a class="paperia-order-toolbar__back" href="<?php echo esc_url( wc_get_account_endpoint_url( 'orders' ) ); ?>">
+			<span class="icon-ArrowRight" aria-hidden="true"></span>
+			<?php esc_html_e( 'بازگشت به سفارش‌ها', 'paperia' ); ?>
+		</a>
+	</div>
+
+	<p class="paperia-account-view-order__status paperia-order-panel">
 		<?php
 		echo wp_kses_post(
 			/**
@@ -44,7 +52,7 @@ $notes = $order->get_customer_order_notes();
 	</p>
 
 	<?php if ( $notes ) : ?>
-		<section class="paperia-account-view-order__updates">
+		<section class="paperia-account-view-order__updates paperia-order-panel">
 			<h2><?php esc_html_e( 'Order updates', 'woocommerce' ); ?></h2>
 			<ol class="woocommerce-OrderUpdates commentlist notes">
 				<?php foreach ( $notes as $note ) : ?>

@@ -236,8 +236,8 @@ body {
 }
 
 .site-header {
-  --header-pad-block: 0.75rem;
-  --header-logo-size: 4.5rem;
+  --header-pad-block: 0.5rem;
+  --header-logo-size: 2.75rem;
   position: sticky;
   inset-block-start: 0;
   z-index: 200;
@@ -246,10 +246,20 @@ body {
   transition: padding-block 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .site-header.is-scrolled {
-  --header-pad-block: 0.5rem;
-  --header-logo-size: 3.25rem;
+  --header-pad-block: 0.25rem;
+  --header-logo-size: 2.25rem;
   border-block-end-color: var(--color-border);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--color-border) 80%, transparent);
+}
+@media (min-width: 48rem) {
+  .site-header {
+    --header-pad-block: 0.75rem;
+    --header-logo-size: 4.5rem;
+  }
+  .site-header.is-scrolled {
+    --header-pad-block: 0.5rem;
+    --header-logo-size: 3.25rem;
+  }
 }
 
 .site-header__inner {
@@ -580,6 +590,25 @@ body {
   font-weight: 700;
 }
 
+.site-footer__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-footer__enamad {
+  display: inline-flex;
+  line-height: 0;
+  cursor: pointer;
+}
+.site-footer__enamad img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 5rem;
+}
+
 .site-footer__logo-link {
   display: inline-flex;
   line-height: 0;
@@ -668,6 +697,7 @@ body {
 }
 
 .product-card__body {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -744,6 +774,7 @@ body {
 
 .product-card__cart {
   position: relative;
+  z-index: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -757,6 +788,82 @@ body {
   inset-inline-start: 1.15rem;
 }
 
+.product-card__cart.loading {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.woocommerce a.button.product-card__cart.added::after {
+  content: none;
+}
+
+.product-card a.added_to_cart.wc-forward {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 2.7625rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateX(-50%) translateY(0.45rem) scale(0.92);
+  opacity: 0;
+  box-shadow: 0 8px 18px rgba(40, 150, 108, 0.22);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.product-card a.added_to_cart.wc-forward::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 0.35rem solid transparent;
+  border-top-color: var(--color-accent);
+  transform: translateX(-50%);
+}
+
+.product-card a.added_to_cart.wc-forward.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.product-card a.added_to_cart.wc-forward:hover,
+.product-card a.added_to_cart.wc-forward:focus-visible {
+  background: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
+}
+
+.product-card a.added_to_cart.wc-forward:hover::after,
+.product-card a.added_to_cart.wc-forward:focus-visible::after {
+  border-top-color: var(--color-accent-hover);
+}
+
+.product-card a.added_to_cart.wc-forward.is-leaving {
+  opacity: 0;
+  transform: translateX(-50%) translateY(0.3rem) scale(0.96);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card a.added_to_cart.wc-forward {
+    transform: translateX(-50%);
+    opacity: 1;
+    transition: none;
+  }
+}
 .post-card {
   display: flex;
   flex-direction: column;
@@ -1053,6 +1160,55 @@ select {
     grid-column: 1/-1;
   }
 }
+.woocommerce .select2-container--default .select2-selection--single,
+.woocommerce-page .select2-container--default .select2-selection--single {
+  height: auto;
+  min-height: 2.9rem;
+  border: 1px solid var(--color-input-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+
+.woocommerce .select2-container--default .select2-selection--single .select2-selection__rendered,
+.woocommerce-page .select2-container--default .select2-selection--single .select2-selection__rendered {
+  padding: 0.7rem 1rem;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.woocommerce .select2-container--default .select2-selection--single .select2-selection__arrow,
+.woocommerce-page .select2-container--default .select2-selection--single .select2-selection__arrow {
+  top: 0;
+  height: 100%;
+  width: 2rem;
+}
+
+.woocommerce .select2-container--default.select2-container--open .select2-selection--single,
+.woocommerce .select2-container--default.select2-container--focus .select2-selection--single,
+.woocommerce-page .select2-container--default.select2-container--open .select2-selection--single,
+.woocommerce-page .select2-container--default.select2-container--focus .select2-selection--single {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.select2-container--default .select2-dropdown {
+  border-color: var(--color-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-input-border);
+  border-radius: 0.5rem;
+}
+
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable,
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
 .hero-scene {
   position: relative;
   overflow: hidden;
@@ -8901,79 +9057,6 @@ mark.order-status {
   gap: 0.75rem;
 }
 
-.paperia-account__content a.paperia-account-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 0 1.5rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  background: var(--color-pastel-mint);
-  color: var(--color-accent);
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-}
-
-.paperia-account__content a.paperia-account-back:hover,
-.paperia-account__content a.paperia-account-back:focus-visible {
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-}
-
-.paperia-account-back__icon {
-  font-size: 1rem;
-  line-height: 1;
-}
-
-.paperia-account-view-order__status {
-  margin: 0 0 1.5rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  background: var(--color-bg-soft);
-  line-height: 1.7;
-}
-
-.paperia-account-view-order__status mark {
-  background: transparent;
-  color: var(--color-accent);
-  font-weight: 700;
-}
-
-.paperia-account-view-order__status mark.order-status {
-  display: inline-flex;
-  margin-inline-start: 0.15rem;
-}
-
-.paperia-account-view-order__updates {
-  margin-bottom: 1.5rem;
-}
-
-.paperia-account-view-order__updates h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.1rem;
-}
-
-.woocommerce-OrderUpdates {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.woocommerce-OrderUpdate {
-  margin-bottom: 0.75rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  background: var(--color-bg-soft);
-}
-
-.woocommerce-OrderUpdate-meta {
-  margin: 0 0 0.5rem;
-  color: var(--color-muted);
-  font-size: 0.85rem;
-}
-
 .woocommerce .woocommerce-message,
 .woocommerce .woocommerce-info,
 .woocommerce .woocommerce-error,
@@ -9070,6 +9153,2148 @@ mark.order-status {
 .paperia-account-empty .woocommerce-info,
 .paperia-account-empty .woocommerce-message {
   margin-bottom: 0;
+}
+
+.paperia-cart-page {
+  background: radial-gradient(ellipse 80% 50% at 100% 0%, var(--color-pastel-mint) 0%, transparent 55%), radial-gradient(ellipse 60% 40% at 0% 20%, var(--color-hero-bg) 0%, transparent 50%), var(--color-bg-soft);
+}
+
+.paperia-cart-page .container {
+  padding-block: 2rem 4rem;
+}
+
+.paperia-cart-page .content-page__header {
+  margin-bottom: 1.5rem;
+}
+
+.paperia-cart-page .content-page__title {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.paperia-cart-page .content-page__body {
+  max-width: none;
+  width: 100%;
+}
+
+.paperia-cart__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.paperia-cart__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.paperia-cart__count-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-pastel-mint);
+  color: var(--color-heading);
+  font-weight: 800;
+}
+
+a.paperia-cart__continue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.paperia-cart__continue:hover,
+a.paperia-cart__continue:focus-visible {
+  color: var(--color-heading);
+}
+
+.paperia-cart__layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .paperia-cart__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(18.5rem, 22.5rem);
+    gap: 2rem;
+  }
+  .paperia-cart__aside {
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+.paperia-cart__panel,
+.paperia-cart-summary {
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 10px 32px rgba(40, 150, 108, 0.07);
+}
+
+@media (min-width: 48rem) {
+  .paperia-cart__panel,
+  .paperia-cart-summary {
+    padding: 1.5rem;
+  }
+}
+.woocommerce .paperia-cart .cart-collaterals,
+.woocommerce .paperia-cart .cart-collaterals .cart_totals,
+.woocommerce-page .paperia-cart .cart-collaterals .cart_totals {
+  float: none;
+  width: 100%;
+}
+
+.woocommerce .paperia-cart .cart-collaterals::before,
+.woocommerce .paperia-cart .cart-collaterals::after {
+  content: none;
+  display: none;
+}
+
+.paperia-cart__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paperia-cart-item {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.paperia-cart-item:first-child {
+  padding-top: 0;
+}
+
+.paperia-cart-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.paperia-cart-item__media a {
+  display: block;
+  text-decoration: none;
+}
+
+.paperia-cart-item__media img {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+}
+
+.paperia-cart-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.paperia-cart-item__title {
+  min-width: 0;
+  color: var(--color-heading);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.paperia-cart-item__title a {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.paperia-cart-item__title a:hover,
+.paperia-cart-item__title a:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+.paperia-cart-item .variation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.paperia-cart-item .variation dt,
+.paperia-cart-item .variation dd,
+.paperia-cart-item .variation p {
+  margin: 0;
+}
+
+.paperia-cart-item .variation dd {
+  margin-inline-start: 0;
+}
+
+.paperia-cart-item .backorder_notification {
+  margin: 0.5rem 0 0;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.paperia-cart-item__unit {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.paperia-cart-item del {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.paperia-cart-item ins {
+  color: var(--color-heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.paperia-cart-item__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.paperia-cart-item__total {
+  color: var(--color-text);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.woocommerce .paperia-cart-item .product-remove {
+  flex: 0 0 auto;
+}
+
+.woocommerce .paperia-cart-item .product-remove a.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--color-pastel-pink);
+  color: #9f1239 !important;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.woocommerce .paperia-cart-item .product-remove a.remove:hover,
+.woocommerce .paperia-cart-item .product-remove a.remove:focus-visible {
+  background: var(--color-pastel-pink);
+  color: var(--color-text) !important;
+}
+
+.woocommerce .paperia-cart .quantity:has(> .product-qty__btn) {
+  display: inline-flex;
+  align-items: center;
+  float: none;
+  width: auto;
+  margin: 0;
+  direction: ltr;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.woocommerce .paperia-cart .quantity:has(input[readonly]) .product-qty__btn,
+.woocommerce .paperia-cart .quantity:has(input:disabled) .product-qty__btn {
+  display: none;
+}
+
+.woocommerce .paperia-cart .quantity .qty {
+  width: 2.4rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text);
+  font-weight: 700;
+  text-align: center;
+  appearance: textfield;
+}
+
+.woocommerce .paperia-cart .quantity .qty:focus {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.woocommerce .paperia-cart .quantity .qty::-webkit-outer-spin-button,
+.woocommerce .paperia-cart .quantity .qty::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.paperia-cart__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 48rem) {
+  .paperia-cart__actions {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+.paperia-cart__coupon {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.paperia-cart__coupon-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.35rem;
+  padding-inline-start: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg-soft);
+}
+
+.paperia-cart__coupon-field:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.paperia-cart__coupon:has(.has-error) .paperia-cart__coupon-field {
+  border-color: #b42318;
+}
+
+.paperia-cart__coupon-icon {
+  color: var(--color-accent);
+  font-size: 1.15rem;
+}
+
+.woocommerce .paperia-cart__coupon-field .input-text {
+  flex: 1 1 8rem;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.45rem 0.2rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.woocommerce .paperia-cart__coupon-field .input-text:focus {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.woocommerce .paperia-cart__coupon-field .button {
+  flex: 1 1 auto;
+  min-height: 2.5rem;
+  padding-inline: 1.1rem;
+}
+
+@media (min-width: 36rem) {
+  .woocommerce .paperia-cart__coupon-field .button {
+    flex: 0 0 auto;
+  }
+}
+.paperia-cart__coupon .coupon-error-notice {
+  margin: 0;
+  padding-inline: 0.85rem;
+  color: #b42318;
+  font-size: 0.85rem;
+}
+
+.woocommerce .paperia-cart__update.button {
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-heading);
+}
+
+.woocommerce .paperia-cart__update.button:hover,
+.woocommerce .paperia-cart__update.button:focus-visible {
+  background: var(--color-pastel-mint);
+  color: var(--color-heading);
+  transform: none;
+}
+
+.woocommerce .paperia-cart__update.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+@media (min-width: 48rem) {
+  .woocommerce .paperia-cart__update.button {
+    margin-top: 0.2rem;
+  }
+}
+.paperia-cart-summary > h2 {
+  margin: 0 0 1rem;
+  color: var(--color-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.woocommerce .paperia-cart-summary table.shop_table,
+.woocommerce .paperia-cart-summary table.shop_table_responsive,
+.woocommerce .paperia-cart-summary table.shop_table tbody {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+}
+
+.woocommerce .paperia-cart-summary table.shop_table_responsive thead {
+  display: none;
+}
+
+.woocommerce .paperia-cart-summary table.shop_table_responsive tr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.woocommerce .paperia-cart-summary table.shop_table_responsive tr + tr {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.woocommerce .paperia-cart-summary table.shop_table_responsive tbody th,
+.woocommerce .paperia-cart-summary table.shop_table_responsive tr td {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+}
+
+.woocommerce .paperia-cart-summary table.shop_table_responsive tbody th {
+  color: var(--color-muted);
+  text-align: start;
+}
+
+.woocommerce .paperia-cart-summary table.shop_table_responsive tr td {
+  flex: 1;
+  color: var(--color-text);
+  font-weight: 700;
+  text-align: end !important;
+}
+
+.woocommerce .paperia-cart-summary table.shop_table_responsive tr td::before {
+  content: none;
+  display: none;
+}
+
+.woocommerce .paperia-cart-summary table.shop_table_responsive tr:nth-child(2n) td {
+  background: transparent;
+}
+
+.woocommerce .paperia-cart-summary table.shop_table_responsive tr.woocommerce-shipping-totals {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.woocommerce .paperia-cart-summary .woocommerce-shipping-totals th,
+.woocommerce .paperia-cart-summary .woocommerce-shipping-totals td {
+  width: 100%;
+  text-align: start !important;
+}
+
+.paperia-cart-summary ul.woocommerce-shipping-methods {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paperia-cart-summary ul.woocommerce-shipping-methods li {
+  margin: 0;
+}
+
+.paperia-cart-summary ul.woocommerce-shipping-methods li:not(:has(input[type=radio])) {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+}
+
+.paperia-cart-summary ul.woocommerce-shipping-methods li:has(input[type=radio]) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+  cursor: pointer;
+}
+
+.paperia-cart-summary ul.woocommerce-shipping-methods li:has(input[type=radio]:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-pastel-mint);
+}
+
+.paperia-cart-summary ul.woocommerce-shipping-methods input[type=radio] {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.paperia-cart-summary ul.woocommerce-shipping-methods label {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.paperia-cart-summary .woocommerce-shipping-destination {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.paperia-cart-summary .woocommerce-shipping-destination::before {
+  font-family: "icomoon";
+  content: "\ebe0";
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--color-accent);
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+}
+
+.paperia-cart-summary .woocommerce-shipping-destination strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.paperia-cart-summary a.shipping-calculator-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.paperia-cart-summary a.shipping-calculator-button::before {
+  font-family: "icomoon";
+  content: "\ec15";
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+}
+
+.woocommerce .paperia-cart-summary a.shipping-calculator-button::after {
+  content: none;
+}
+
+.paperia-cart-summary a.shipping-calculator-button:hover,
+.paperia-cart-summary a.shipping-calculator-button:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+.paperia-cart-summary .shipping-calculator-form,
+.paperia-cart-summary .woocommerce-shipping-calculator {
+  float: none;
+  width: 100%;
+}
+
+.paperia-cart-summary .shipping-calculator-form {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+  direction: rtl;
+  text-align: start;
+}
+
+.woocommerce .paperia-cart-summary .shipping-calculator-form .form-row,
+.woocommerce .paperia-cart-summary .shipping-calculator-form label,
+.woocommerce .paperia-cart-summary .shipping-calculator-form .input-text,
+.woocommerce .paperia-cart-summary .shipping-calculator-form select,
+.woocommerce .paperia-cart-summary .shipping-calculator-form .select2-container,
+.woocommerce .paperia-cart-summary .shipping-calculator-form .select2-selection__rendered {
+  direction: rtl;
+  text-align: start;
+}
+
+.paperia-cart-summary .cart-discount td,
+.paperia-cart-summary .cart-discount th {
+  color: var(--color-heading);
+}
+
+.woocommerce .paperia-cart-summary a.woocommerce-remove-coupon {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.woocommerce .paperia-cart-summary a.woocommerce-remove-coupon:hover,
+.woocommerce .paperia-cart-summary a.woocommerce-remove-coupon:focus-visible {
+  color: var(--color-heading);
+}
+
+.woocommerce .paperia-cart-summary tr.order-total {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--color-pastel-mint);
+}
+
+.woocommerce .paperia-cart-summary tr.order-total th,
+.woocommerce .paperia-cart-summary tr.order-total td {
+  color: var(--color-heading);
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.paperia-cart-summary .wc-proceed-to-checkout {
+  padding: 1rem 0 0;
+}
+
+.woocommerce .paperia-cart-summary a.checkout-button.button.alt {
+  display: inline-flex;
+  width: 100%;
+  min-height: 3.15rem;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 1.05rem;
+}
+
+.woocommerce .paperia-cart-summary a.checkout-button.button.alt::after {
+  font-family: "icomoon";
+  content: "\e953";
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+}
+
+.woocommerce .paperia-cart-summary a.checkout-button.button.alt:hover,
+.woocommerce .paperia-cart-summary a.checkout-button.button.alt:focus-visible {
+  background: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
+}
+
+.paperia-cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: 3rem 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 10px 32px rgba(40, 150, 108, 0.07);
+  text-align: center;
+}
+
+.paperia-cart-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 999px;
+  background: var(--color-pastel-mint);
+  color: var(--color-accent);
+  font-size: 2rem;
+}
+
+.paperia-cart-empty .wc-empty-cart-message,
+.paperia-cart-empty .return-to-shop {
+  margin: 0;
+}
+
+.woocommerce .paperia-cart-empty .woocommerce-info,
+.woocommerce-page .paperia-cart-empty .woocommerce-info {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.paperia-cart .cross-sells,
+.paperia-cart-page .cross-sells {
+  margin-top: 0.5rem;
+}
+
+.paperia-checkout-page {
+  background: radial-gradient(ellipse 80% 50% at 100% 0%, var(--color-pastel-mint) 0%, transparent 55%), radial-gradient(ellipse 60% 40% at 0% 20%, var(--color-hero-bg) 0%, transparent 50%), var(--color-bg-soft);
+}
+
+.paperia-checkout-page .container {
+  padding-block: 2rem 4rem;
+}
+
+.paperia-checkout-page .content-page__header {
+  margin-bottom: 1.5rem;
+}
+
+.paperia-checkout-page .content-page__title {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.paperia-checkout-page .content-page__body {
+  max-width: none;
+  width: 100%;
+}
+
+.paperia-checkout-page .woocommerce-form-login-toggle,
+.paperia-checkout-page .woocommerce-form-coupon-toggle {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.paperia-checkout-page .woocommerce-form-login-toggle .woocommerce-info,
+.paperia-checkout-page .woocommerce-form-coupon-toggle .woocommerce-info {
+  display: inline-flex;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.paperia-checkout-page .woocommerce-form-login-toggle .woocommerce-info a,
+.paperia-checkout-page .woocommerce-form-coupon-toggle .woocommerce-info a {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.paperia-checkout-page .woocommerce-form-login-toggle .woocommerce-info a:hover,
+.paperia-checkout-page .woocommerce-form-login-toggle .woocommerce-info a:focus-visible,
+.paperia-checkout-page .woocommerce-form-coupon-toggle .woocommerce-info a:hover,
+.paperia-checkout-page .woocommerce-form-coupon-toggle .woocommerce-info a:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+.paperia-checkout-page form.woocommerce-form-login {
+  margin: 0 0 1.5rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 10px 32px rgba(40, 150, 108, 0.07);
+}
+
+.paperia-checkout-page form.woocommerce-form-login > .clear {
+  display: none;
+}
+
+.paperia-checkout-page form.woocommerce-form-login .form-row,
+.paperia-checkout-page form.woocommerce-form-login > p {
+  float: none;
+  width: 100%;
+  margin-inline: 0;
+}
+
+.paperia-checkout-coupon {
+  margin: 0 0 1.5rem;
+}
+
+.paperia-checkout-coupon__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.35rem;
+  padding-inline-start: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.paperia-checkout-coupon__field:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.paperia-checkout-coupon__icon {
+  color: var(--color-accent);
+  font-size: 1.15rem;
+}
+
+.woocommerce .paperia-checkout-coupon__field .input-text {
+  flex: 1 1 8rem;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.45rem 0.2rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.woocommerce .paperia-checkout-coupon__field .input-text:focus {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.woocommerce .paperia-checkout-coupon__field .button {
+  flex: 1 1 auto;
+  min-height: 2.5rem;
+  padding-inline: 1.1rem;
+}
+
+@media (min-width: 36rem) {
+  .woocommerce .paperia-checkout-coupon__field .button {
+    flex: 0 0 auto;
+  }
+}
+.paperia-checkout__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.paperia-checkout__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.paperia-checkout__count-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-pastel-mint);
+  color: var(--color-heading);
+  font-weight: 800;
+}
+
+.paperia-checkout-page a.paperia-checkout__back:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.paperia-checkout-page a.paperia-checkout__back:not(.button):hover,
+.paperia-checkout-page a.paperia-checkout__back:not(.button):focus-visible {
+  color: var(--color-heading);
+}
+
+.paperia-checkout__layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .paperia-checkout__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .paperia-checkout__aside {
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+.paperia-checkout-panel,
+.paperia-checkout-summary {
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 10px 32px rgba(40, 150, 108, 0.07);
+}
+
+@media (min-width: 48rem) {
+  .paperia-checkout-panel,
+  .paperia-checkout-summary {
+    padding: 1.5rem;
+  }
+}
+.woocommerce .paperia-checkout .col2-set,
+.woocommerce-page .paperia-checkout .col2-set {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  float: none;
+}
+
+.woocommerce .paperia-checkout .col2-set::before,
+.woocommerce .paperia-checkout .col2-set::after,
+.woocommerce-page .paperia-checkout .col2-set::before,
+.woocommerce-page .paperia-checkout .col2-set::after {
+  content: none;
+  display: none;
+}
+
+.woocommerce .paperia-checkout .col2-set .col-1,
+.woocommerce .paperia-checkout .col2-set .col-2,
+.woocommerce-page .paperia-checkout .col2-set .col-1,
+.woocommerce-page .paperia-checkout .col2-set .col-2 {
+  float: none;
+  width: 100%;
+}
+
+.paperia-checkout__main > :not(.paperia-checkout-panel) {
+  margin-bottom: 1rem;
+}
+
+.paperia-checkout-gate {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+.paperia-checkout-gate__action {
+  margin: 1rem 0 0;
+}
+
+.woocommerce .paperia-checkout-gate__action .button {
+  min-height: 3rem;
+}
+
+.woocommerce-billing-fields > h3,
+.woocommerce-shipping-fields > h3,
+.woocommerce-additional-fields > h3 {
+  margin: 0 0 1rem;
+  color: var(--color-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.paperia-checkout .col-2:has(#ship-to-different-address, .woocommerce-additional-fields__field-wrapper) {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.woocommerce .paperia-checkout #ship-to-different-address {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.woocommerce .paperia-checkout .woocommerce-additional-fields > h3 {
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.woocommerce .paperia-checkout .form-row-first,
+.woocommerce .paperia-checkout .form-row-last,
+.woocommerce .paperia-checkout .form-row-wide,
+.woocommerce-page .paperia-checkout .form-row-first,
+.woocommerce-page .paperia-checkout .form-row-last,
+.woocommerce-page .paperia-checkout .form-row-wide {
+  float: none;
+  clear: none;
+  width: 100%;
+  margin-inline: 0;
+}
+
+.paperia-checkout .woocommerce-billing-fields__field-wrapper,
+.paperia-checkout .woocommerce-shipping-fields__field-wrapper,
+.paperia-checkout .woocommerce-additional-fields__field-wrapper,
+.paperia-checkout .create-account {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+@media (min-width: 36rem) {
+  .paperia-checkout .woocommerce-billing-fields__field-wrapper,
+  .paperia-checkout .woocommerce-shipping-fields__field-wrapper,
+  .paperia-checkout .woocommerce-additional-fields__field-wrapper,
+  .paperia-checkout .create-account {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.paperia-checkout .form-row-wide,
+.paperia-checkout .form-row.notes,
+.paperia-checkout .form-row.create-account {
+  grid-column: 1/-1;
+}
+
+.paperia-checkout .woocommerce-input-wrapper {
+  display: block;
+}
+
+.woocommerce .paperia-checkout textarea.input-text {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.woocommerce .paperia-checkout .select2-container {
+  width: 100% !important;
+}
+
+.woocommerce .paperia-checkout .form-row.woocommerce-invalid .input-text,
+.woocommerce .paperia-checkout .form-row.woocommerce-invalid select,
+.woocommerce .paperia-checkout .form-row.woocommerce-invalid .select2-selection {
+  border-color: #b42318;
+}
+
+.woocommerce-account-fields:has(#createaccount):not(:has(#createaccount:checked)) .create-account,
+.woocommerce-shipping-fields:not(:has(#ship-to-different-address-checkbox:checked)) .shipping_address {
+  display: none;
+}
+
+.paperia-checkout .shipping_address,
+.paperia-checkout .create-account {
+  margin-top: 0.5rem;
+}
+
+.paperia-checkout .woocommerce-form__label-for-checkbox {
+  align-items: flex-start;
+  line-height: 1.55;
+}
+
+.paperia-checkout .woocommerce-form__label-for-checkbox .input-checkbox {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+
+.paperia-checkout-summary__title {
+  margin: 0 0 1rem;
+  color: var(--color-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review,
+.woocommerce table.shop_table.paperia-checkout-review thead,
+.woocommerce table.shop_table.paperia-checkout-review tbody,
+.woocommerce table.shop_table.paperia-checkout-review tfoot {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review :is(th, td) {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review thead tr {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review thead th {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review thead .product-total {
+  text-align: end;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tr.paperia-checkout-item {
+  align-items: center;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tr.paperia-checkout-item .product-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tr.paperia-checkout-item .product-total {
+  flex: 0 0 auto;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: end;
+}
+
+.paperia-checkout-item__row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.paperia-checkout-item__media img {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+}
+
+.paperia-checkout-item__title {
+  min-width: 0;
+  color: var(--color-heading);
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.paperia-checkout-item__title a {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.paperia-checkout-item__title a:hover,
+.paperia-checkout-item__title a:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+.paperia-checkout-item .variation,
+.paperia-checkout-item .wc-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.paperia-checkout-item .variation dt,
+.paperia-checkout-item .variation dd,
+.paperia-checkout-item .variation p {
+  margin: 0;
+}
+
+.paperia-checkout-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.paperia-checkout-item .product-quantity {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 1.85rem;
+  padding-inline: 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  direction: ltr;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.paperia-checkout-item__unit {
+  font-weight: 600;
+}
+
+.paperia-checkout-item__unit .amount,
+.paperia-checkout-item .product-total .amount {
+  font-weight: inherit;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tfoot {
+  margin-top: 1rem;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tfoot tr + tr {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tfoot th {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tfoot td {
+  flex: 1;
+  color: var(--color-text);
+  font-weight: 700;
+  text-align: end !important;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tfoot td::before {
+  content: none;
+  display: none;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tr.woocommerce-shipping-totals {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tr.woocommerce-shipping-totals :is(th, td) {
+  width: 100%;
+  text-align: start !important;
+}
+
+.paperia-checkout-summary ul.woocommerce-shipping-methods {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paperia-checkout-summary ul.woocommerce-shipping-methods li {
+  margin: 0;
+}
+
+.paperia-checkout-summary ul.woocommerce-shipping-methods li:not(:has(input[type=radio])) {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+}
+
+.paperia-checkout-summary ul.woocommerce-shipping-methods li:has(input[type=radio]) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+  cursor: pointer;
+}
+
+.paperia-checkout-summary ul.woocommerce-shipping-methods li:has(input[type=radio]:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-pastel-mint);
+}
+
+.paperia-checkout-summary ul.woocommerce-shipping-methods input[type=radio] {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.paperia-checkout-summary ul.woocommerce-shipping-methods label {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tr.cart-discount :is(th, td) {
+  color: var(--color-heading);
+}
+
+.woocommerce .paperia-checkout-summary a.woocommerce-remove-coupon {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.woocommerce .paperia-checkout-summary a.woocommerce-remove-coupon:hover,
+.woocommerce .paperia-checkout-summary a.woocommerce-remove-coupon:focus-visible {
+  color: var(--color-heading);
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tr.order-total {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--color-pastel-mint);
+}
+
+.woocommerce table.shop_table.paperia-checkout-review tr.order-total :is(th, td) {
+  color: var(--color-heading);
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.paperia-checkout-summary #payment {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  background: transparent;
+}
+
+.paperia-checkout-payment__label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.paperia-checkout-payment__label::before {
+  font-family: "icomoon";
+  content: "\eba7";
+  color: var(--color-accent);
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+}
+
+.paperia-checkout-summary ul.wc_payment_methods {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  border: 0;
+}
+
+.paperia-checkout-summary ul.wc_payment_methods::before,
+.paperia-checkout-summary ul.wc_payment_methods::after,
+.paperia-checkout-summary ul.wc_payment_methods > li::before,
+.paperia-checkout-summary ul.wc_payment_methods > li::after {
+  content: none;
+  display: none;
+}
+
+.paperia-checkout-summary ul.wc_payment_methods > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+}
+
+.paperia-checkout-summary ul.wc_payment_methods > li:has(input.input-radio:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-pastel-mint);
+}
+
+.paperia-checkout-summary ul.wc_payment_methods > li > input.input-radio {
+  grid-column: 1;
+  grid-row: 1;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.paperia-checkout-summary ul.wc_payment_methods > li > label {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin: 0;
+  cursor: pointer;
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.paperia-checkout-summary ul.wc_payment_methods img {
+  max-height: 1.5rem;
+  width: auto;
+}
+
+.paperia-checkout-summary ul.wc_payment_methods > li > .payment_box,
+.paperia-checkout-summary ul.wc_payment_methods > li.paperia-checkout-payment__empty {
+  grid-column: 1/-1;
+}
+
+.woocommerce .paperia-checkout-summary #payment div.payment_box {
+  position: static;
+  width: auto;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.woocommerce .paperia-checkout-summary #payment div.payment_box::before {
+  content: none;
+  display: none;
+}
+
+.woocommerce .paperia-checkout-summary #payment div.payment_box p:last-child {
+  margin-bottom: 0;
+}
+
+.paperia-checkout-summary .woocommerce-privacy-policy-text,
+.paperia-checkout-summary .woocommerce-terms-and-conditions-checkbox-text {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.paperia-checkout-summary .woocommerce-privacy-policy-text {
+  margin: 0 0 1rem;
+}
+
+.paperia-checkout-summary .woocommerce-privacy-policy-text p {
+  margin: 0;
+}
+
+.paperia-checkout-summary .woocommerce-terms-and-conditions {
+  max-height: 12rem;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  overflow: auto;
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+}
+
+.paperia-checkout-summary .place-order {
+  float: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.paperia-checkout-summary .place-order .woocommerce-terms-and-conditions-wrapper .form-row {
+  margin-bottom: 1rem;
+}
+
+.woocommerce .paperia-checkout-summary #place_order,
+.woocommerce .paperia-checkout-summary #payment .place-order .button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 3.15rem;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 1.05rem;
+}
+
+.woocommerce .paperia-checkout-summary #place_order:hover,
+.woocommerce .paperia-checkout-summary #place_order:focus-visible,
+.woocommerce .paperia-checkout-summary #payment .place-order .button:hover,
+.woocommerce .paperia-checkout-summary #payment .place-order .button:focus-visible {
+  background: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
+}
+
+.paperia-checkout-summary #payment .woocommerce-notice,
+.paperia-checkout-summary #payment .woocommerce-info,
+.paperia-checkout-summary #payment .woocommerce-error {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+}
+
+.woocommerce-view-order .paperia-account__content {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.paperia-account-view-order {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.paperia-order-panel {
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 10px 32px rgba(40, 150, 108, 0.07);
+}
+
+@media (min-width: 48rem) {
+  .paperia-order-panel {
+    padding: 1.5rem;
+  }
+}
+.paperia-order-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.paperia-order-toolbar__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.paperia-order-toolbar__count-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-pastel-mint);
+  color: var(--color-heading);
+  font-weight: 800;
+}
+
+.paperia-account__content a.paperia-order-toolbar__back:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.paperia-account__content a.paperia-order-toolbar__back:not(.button):hover,
+.paperia-account__content a.paperia-order-toolbar__back:not(.button):focus-visible {
+  color: var(--color-heading);
+}
+
+.paperia-account-view-order__status {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.paperia-account-view-order__status mark {
+  background: transparent;
+  color: var(--color-accent);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.paperia-account-view-order__status mark.order-status,
+.paperia-account-view-order__status mark.paperia-order-status {
+  display: inline-flex;
+  margin-inline: 0.15rem;
+  background: var(--color-pastel-blue);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.paperia-account-view-order__status mark.paperia-order-status--completed,
+.paperia-account-view-order__status mark.paperia-order-status--processing {
+  background: var(--color-pastel-mint);
+  color: var(--color-accent-hover);
+}
+
+.paperia-account-view-order__status mark.paperia-order-status--on-hold,
+.paperia-account-view-order__status mark.paperia-order-status--pending {
+  background: var(--color-pastel-yellow);
+  color: #8a6d00;
+}
+
+.paperia-account-view-order__status mark.paperia-order-status--cancelled,
+.paperia-account-view-order__status mark.paperia-order-status--failed,
+.paperia-account-view-order__status mark.paperia-order-status--refunded {
+  background: var(--color-pastel-pink);
+  color: #b42318;
+}
+
+.paperia-account-view-order__updates h2 {
+  margin: 0 0 1rem;
+  color: var(--color-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.woocommerce-OrderUpdates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.woocommerce-OrderUpdate {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+}
+
+.woocommerce-OrderUpdate + .woocommerce-OrderUpdate {
+  margin-top: 0.75rem;
+}
+
+.woocommerce-OrderUpdate-meta {
+  margin: 0 0 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.woocommerce-OrderUpdate-description p:last-child {
+  margin-bottom: 0;
+}
+
+.paperia-order {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.paperia-order-detail {
+  width: 100%;
+}
+
+.paperia-order__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 48rem) {
+  .paperia-order__split:has(.paperia-order-addresses) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+.paperia-order__split > .paperia-order-summary,
+.paperia-order__split > .paperia-order-addresses {
+  min-width: 0;
+  width: 100%;
+}
+
+.paperia-order__split > .paperia-order-summary,
+.paperia-order-addresses > .paperia-order-address:only-child {
+  height: 100%;
+}
+
+.paperia-order__title,
+.paperia-order-summary__title,
+.paperia-order-address__title {
+  margin: 0 0 1rem;
+  color: var(--color-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.woocommerce table.shop_table.paperia-order__items,
+.woocommerce table.shop_table.paperia-order__items tbody {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+}
+
+.woocommerce table.shop_table.paperia-order__items tr.paperia-order-item {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.woocommerce table.shop_table.paperia-order__items tr.paperia-order-item:first-child {
+  padding-top: 0;
+}
+
+.woocommerce table.shop_table.paperia-order__items tr.paperia-order-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.woocommerce table.shop_table.paperia-order__items tr.paperia-order-item td {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+}
+
+.paperia-order-item__media a {
+  display: block;
+  text-decoration: none;
+}
+
+.paperia-order-item__media img {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  background: var(--color-bg-soft);
+}
+
+.paperia-order-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.paperia-order-item__title {
+  min-width: 0;
+  color: var(--color-heading);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.paperia-order-item__calc {
+  display: inline-flex;
+  align-items: baseline;
+  flex: 0 0 auto;
+  gap: 0.35rem;
+  direction: ltr;
+  color: var(--color-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.paperia-order-item__unit {
+  margin: 0;
+  color: inherit;
+  font-size: 0.92rem;
+  unicode-bidi: isolate;
+}
+
+.paperia-order-item__qty {
+  color: inherit;
+  font-weight: 700;
+}
+
+.paperia-order-item__qty del {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.paperia-order-item__qty ins {
+  color: var(--color-heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.paperia-account__content .paperia-order-item__title a,
+.paperia-order-item__title a {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.paperia-account__content .paperia-order-item__title a:hover,
+.paperia-account__content .paperia-order-item__title a:focus-visible,
+.paperia-order-item__title a:hover,
+.paperia-order-item__title a:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+.paperia-order-item .wc-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.paperia-order-item .wc-item-meta li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.paperia-order-item .wc-item-meta li p,
+.paperia-order-item .wc-item-meta li strong {
+  display: inline;
+  margin: 0;
+  font-weight: 500;
+}
+
+.paperia-order-item__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.paperia-order-item__total {
+  color: var(--color-text);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.paperia-order-item__note {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.paperia-order-item__note p:last-child {
+  margin-bottom: 0;
+}
+
+.woocommerce table.shop_table.paperia-order__items tr:not(.paperia-order-item) {
+  display: block;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.woocommerce table.shop_table.paperia-order__items tr:not(.paperia-order-item) :is(td, th) {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+}
+
+.paperia-order__note {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.paperia-order__note-title {
+  margin: 0 0 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.paperia-order__note-text {
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+.woocommerce table.shop_table.paperia-order-summary__table,
+.woocommerce table.shop_table.paperia-order-summary__table tbody {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+}
+
+.woocommerce table.shop_table.paperia-order-summary__table tr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.woocommerce table.shop_table.paperia-order-summary__table tr + tr {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.woocommerce table.shop_table.paperia-order-summary__table tbody th,
+.woocommerce table.shop_table.paperia-order-summary__table tr td {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+}
+
+.woocommerce table.shop_table.paperia-order-summary__table tbody th {
+  color: var(--color-muted);
+  text-align: start;
+}
+
+.woocommerce table.shop_table.paperia-order-summary__table tr td {
+  flex: 1;
+  color: var(--color-text);
+  font-weight: 700;
+  text-align: end !important;
+}
+
+.woocommerce table.shop_table.paperia-order-summary__table tr td::before {
+  content: none !important;
+  display: none;
+}
+
+.woocommerce table.shop_table.paperia-order-summary__table tr.order-total {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--color-pastel-mint);
+}
+
+.woocommerce table.shop_table.paperia-order-summary__table tr.order-total th,
+.woocommerce table.shop_table.paperia-order-summary__table tr.order-total td {
+  color: var(--color-heading);
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.paperia-order-summary__actions {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+.woocommerce .paperia-order-summary__actions a.button,
+.paperia-account__content .paperia-order-summary__actions a.button {
+  width: 100%;
+  min-height: 3rem;
+  color: var(--color-accent-contrast);
+}
+
+.woocommerce .paperia-order-summary__actions a.button.cancel,
+.paperia-account__content .paperia-order-summary__actions a.button.cancel {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.woocommerce .paperia-order-summary__actions a.button.cancel:hover,
+.woocommerce .paperia-order-summary__actions a.button.cancel:focus-visible,
+.paperia-account__content .paperia-order-summary__actions a.button.cancel:hover,
+.paperia-account__content .paperia-order-summary__actions a.button.cancel:focus-visible {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+}
+
+.paperia-order__extra:empty {
+  display: none;
+}
+
+.paperia-order__extra:not(:empty) {
+  margin-top: 1rem;
+}
+
+.paperia-order__extra .order-again {
+  margin: 0;
+}
+
+.woocommerce .paperia-order__extra .order-again .button,
+.paperia-account__content .paperia-order__extra .order-again .button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 3.15rem;
+  color: var(--color-accent-contrast);
+}
+
+.woocommerce .paperia-order__extra table.shop_table,
+.woocommerce .paperia-order__extra table.shop_table tbody {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 10px 32px rgba(40, 150, 108, 0.07);
+}
+
+.woocommerce .paperia-order__extra table.shop_table tr {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.woocommerce .paperia-order__extra table.shop_table tr + tr {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.woocommerce .paperia-order__extra table.shop_table th,
+.woocommerce .paperia-order__extra table.shop_table td {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.woocommerce .paperia-order__extra table.shop_table th {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.woocommerce .paperia-order__extra table.shop_table td {
+  color: var(--color-text);
+  font-weight: 700;
+  text-align: end;
+}
+
+.paperia-order-addresses {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  align-content: stretch;
+}
+
+.paperia-order-addresses > :not(.paperia-order-address) {
+  grid-column: 1/-1;
+}
+
+.woocommerce .paperia-order-address,
+.woocommerce .paperia-order-addresses .woocommerce-column {
+  float: none;
+  width: 100%;
+}
+
+.woocommerce .paperia-order-address address.paperia-order-address__body {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-text);
+  font-style: normal;
+  line-height: 1.8;
+  text-align: start;
+}
+
+.woocommerce .paperia-order-addresses .paperia-order-address__line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  color: var(--color-muted);
+}
+
+.woocommerce .paperia-order-addresses .paperia-order-address__line::before {
+  content: none;
+  display: none;
+}
+
+.paperia-order-address__line [class^=icon-] {
+  color: var(--color-accent);
+  font-size: 1.05rem;
+}
+
+.paperia-order-address__value {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.paperia-account__content a.paperia-order-address__value,
+a.paperia-order-address__value {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.paperia-account__content a.paperia-order-address__value:hover,
+.paperia-account__content a.paperia-order-address__value:focus-visible,
+a.paperia-order-address__value:hover,
+a.paperia-order-address__value:focus-visible {
+  color: var(--color-accent-hover);
 }
 
 .paperia-contact-page {
@@ -9656,6 +11881,428 @@ mark.order-status {
     position: absolute;
     inset: 0;
     height: 100%;
+  }
+}
+
+@keyframes ream-lid-open {
+  0% {
+    transform: rotateX(86deg);
+  }
+  68% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(var(--lid-open));
+  }
+}
+@keyframes ream-float {
+  from {
+    transform: rotateX(var(--box-tilt)) rotateY(var(--box-turn)) translateY(0);
+  }
+  to {
+    transform: rotateX(calc(var(--box-tilt) + 2deg)) rotateY(calc(var(--box-turn) + 2deg)) translateY(-0.4rem);
+  }
+}
+.error-404 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: calc(100svh - 7.5rem);
+  padding: 1.5rem 1rem 4rem;
+  background: radial-gradient(ellipse 55% 42% at 50% 38%, var(--color-pastel-mint) 0%, transparent 70%), var(--color-bg);
+}
+
+.error-404__scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 40rem);
+  height: 22rem;
+  perspective: 64rem;
+  perspective-origin: 50% 32%;
+}
+@media (min-width: 48rem) {
+  .error-404__scene {
+    height: 30rem;
+  }
+}
+
+.ream {
+  --w: 14.5rem;
+  --h: 8.75rem;
+  --d: 10rem;
+  --lid-open: 14deg;
+  --box-tilt: -48deg;
+  --box-turn: -36deg;
+  --ream-green: #1c8a40;
+  --ream-green-side: #187438;
+  --ream-green-deep: #115c2c;
+  --ream-green-lid: #229447;
+  --ream-ink: #f4efe4;
+  --ream-paper: #f7f3e8;
+  --ream-cardboard: #cbb892;
+  --ream-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+@media (min-width: 36rem) {
+  .ream {
+    --w: 17rem;
+    --h: 10rem;
+    --d: 11.5rem;
+  }
+}
+@media (min-width: 48rem) {
+  .ream {
+    --w: 20rem;
+    --h: 11.5rem;
+    --d: 13.5rem;
+  }
+}
+
+.ream__box,
+.ream__wall,
+.ream__floor,
+.ream__hinge,
+.ream__lid {
+  transform-style: preserve-3d;
+}
+
+.ream__box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(var(--box-tilt)) rotateY(var(--box-turn));
+  animation: ream-float 7.5s ease-in-out 1.15s infinite alternate;
+}
+
+.ream__wall,
+.ream__floor {
+  position: absolute;
+}
+
+.ream__wall--front,
+.ream__wall--back {
+  width: var(--w);
+  height: var(--h);
+}
+
+.ream__wall--front {
+  transform: translateZ(calc(var(--d) / 2));
+}
+
+.ream__wall--back {
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+}
+
+.ream__wall--left,
+.ream__wall--right {
+  width: var(--d);
+  height: var(--h);
+  top: 0;
+  left: calc((var(--w) - var(--d)) / 2);
+}
+
+.ream__wall--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+
+.ream__wall--right {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+
+.ream__skin {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.ream__skin--out {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.7rem 0.85rem 0.6rem;
+  overflow: hidden;
+  color: var(--ream-ink);
+  font-family: var(--ream-serif);
+  font-size: calc(var(--h) / 16);
+  text-align: center;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.18) 0%, transparent 38%), var(--ream-green);
+}
+
+.ream__wall--left .ream__skin--out,
+.ream__wall--right .ream__skin--out,
+.ream__wall--back .ream__skin--out {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 30%), var(--ream-green-side);
+}
+
+.ream__skin--in {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 34%), var(--ream-green-deep);
+  transform: rotateY(180deg) translateZ(0.42rem);
+}
+
+.ream__floor {
+  width: var(--w);
+  height: var(--d);
+  left: 0;
+  top: calc((var(--h) - var(--d)) / 2);
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+}
+
+.ream__floor-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(70, 90, 40, 0.16) 100%), repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(190, 170, 120, 0.16) 3px, rgba(190, 170, 120, 0.16) 4px), var(--ream-paper);
+  box-shadow: inset 0 0 2.2rem rgba(30, 50, 20, 0.16);
+  transform: rotateX(180deg);
+  backface-visibility: hidden;
+}
+
+.ream__ghost {
+  position: absolute;
+  width: 76%;
+  height: 68%;
+  border: 1px dashed rgba(28, 110, 55, 0.35);
+  border-radius: 2px;
+}
+
+.ream__code {
+  position: relative;
+  margin: 0;
+  color: var(--ream-green);
+  font-family: var(--font-ui);
+  font-size: calc(var(--d) / 5);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.ream__hinge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+}
+
+.ream__lid {
+  --lid-open: 14deg;
+  position: absolute;
+  bottom: 0;
+  left: -0.22rem;
+  width: calc(100% + 0.44rem);
+  height: calc(var(--d) + 0.28rem);
+  transform-origin: center bottom;
+  transform: rotateX(var(--lid-open));
+  animation: ream-lid-open 1.15s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+}
+
+.ream__lid-outer,
+.ream__lid-inner {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.ream__lid-outer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.28rem solid var(--ream-cardboard);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.2), transparent 42%), var(--ream-green-lid);
+}
+
+.ream__lid-inner {
+  background: var(--ream-green-deep);
+  transform: translateZ(-0.45rem);
+}
+
+.ream-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  color: var(--ream-ink);
+}
+
+.ream-mark {
+  width: 1.15em;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.ream-brand__name {
+  font-size: 1.65em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.ream-brand__tm {
+  margin-inline-start: -0.35em;
+  font-family: var(--font-ui);
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.ream-face__title,
+.ream-face__note,
+.ream-side__meta {
+  margin: 0;
+}
+
+.ream-face__title {
+  font-size: 0.92em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.ream-face__note {
+  max-width: 16em;
+  color: rgba(244, 239, 228, 0.82);
+  font-family: var(--font-ui);
+  font-size: 0.62em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+.ream-seal {
+  position: relative;
+  width: 5.4em;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-top: 0.15em;
+}
+
+.ream-seal__edge {
+  position: absolute;
+  inset: 0;
+  background: var(--ream-ink);
+  clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%);
+}
+
+.ream-seal__edge::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  background: var(--ream-green);
+  clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%);
+}
+
+.ream-seal__text {
+  position: relative;
+  padding-top: 0.35em;
+  font-size: 0.48em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ream__wall--left .ream__skin--out {
+  gap: 0.6em;
+}
+
+.ream__wall--left .ream-brand {
+  transform: rotate(-90deg);
+}
+
+.ream-side__meta {
+  font-family: var(--font-ui);
+  font-size: 0.72em;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ream-shadow {
+  position: absolute;
+  z-index: -1;
+  bottom: 11%;
+  left: 50%;
+  width: min(68%, 18rem);
+  height: 1.4rem;
+  border-radius: 50%;
+  background: rgba(18, 70, 40, 0.22);
+  filter: blur(0.75rem);
+  transform: translateX(-50%);
+  animation: ream-shadow 7.5s ease-in-out 1.15s infinite alternate;
+}
+
+@keyframes ream-shadow {
+  from {
+    opacity: 0.9;
+    transform: translateX(-50%) scaleX(1);
+  }
+  to {
+    opacity: 0.55;
+    transform: translateX(-50%) scaleX(0.92);
+  }
+}
+.error-404__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 34rem;
+  margin-top: -0.5rem;
+  text-align: center;
+}
+
+.error-404__title {
+  margin: 0 0 0.75rem;
+  color: var(--color-heading);
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.error-404__text {
+  margin: 0 0 1.5rem;
+  color: var(--color-text);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.error-404__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+a.button.error-404__shop {
+  background: transparent;
+  color: var(--color-heading);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
+}
+
+a.button.error-404__shop:hover,
+a.button.error-404__shop:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ream__box,
+  .ream__lid,
+  .ream-shadow {
+    animation: none;
   }
 }
 

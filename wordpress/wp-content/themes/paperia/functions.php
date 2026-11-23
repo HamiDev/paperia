@@ -22,6 +22,8 @@ require_once PAPERIA_DIR . '/inc/helpers.php';
 require_once PAPERIA_DIR . '/inc/blog.php';
 require_once PAPERIA_DIR . '/inc/shop.php';
 require_once PAPERIA_DIR . '/inc/product.php';
+require_once PAPERIA_DIR . '/inc/cart.php';
+require_once PAPERIA_DIR . '/inc/checkout.php';
 require_once PAPERIA_DIR . '/inc/contact.php';
 require_once PAPERIA_DIR . '/inc/customizer.php';
 require_once PAPERIA_DIR . '/inc/acf.php';

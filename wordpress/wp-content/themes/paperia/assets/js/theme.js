@@ -46,6 +46,11 @@
 
 /**
  * Sticky header: thinner after the page scrolls.
+ *
+ * Use separate enter/exit thresholds (hysteresis). Shrinking the sticky
+ * header shortens the document, which can lower scrollY enough to flip
+ * back to expanded — then expand raises scrollY again (shake near top).
+ * The gap must exceed the expanded→scrolled height difference (~28px md+).
  */
 (function () {
   const header = document.querySelector('[data-site-header]');
@@ -54,11 +59,20 @@
     return;
   }
 
-  const scrollThreshold = 12;
+  const enterScrolledAt = 48;
+  const exitScrolledAt = 8;
+  let isScrolled = false;
 
   function updateScrolledState() {
-    const isScrolled = window.scrollY > scrollThreshold;
-    header.classList.toggle('is-scrolled', isScrolled);
+    const scrollY = window.scrollY;
+
+    if (!isScrolled && scrollY > enterScrolledAt) {
+      isScrolled = true;
+      header.classList.add('is-scrolled');
+    } else if (isScrolled && scrollY < exitScrolledAt) {
+      isScrolled = false;
+      header.classList.remove('is-scrolled');
+    }
   }
 
   updateScrolledState();
@@ -208,4 +222,62 @@
     closeSearch();
     toggle.focus();
   });
+})();
+
+/**
+ * Show the view-cart link as a bubble above the product button, then remove it.
+ */
+(function () {
+  var visibleFor = 5000;
+
+  function hideBubble(link) {
+    link.classList.add('is-leaving');
+    window.setTimeout(function () {
+      if (link.isConnected) {
+        link.remove();
+      }
+    }, 280);
+  }
+
+  function showBubble(button) {
+    var element = button && button.jquery ? button.get(0) : button;
+
+    if (!(element instanceof HTMLElement) || !element.closest('.product-card')) {
+      return;
+    }
+
+    var link = element.parentElement.querySelector('a.added_to_cart');
+
+    if (!(link instanceof HTMLAnchorElement)) {
+      return;
+    }
+
+    link.removeAttribute('title');
+    link.classList.remove('is-leaving');
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        link.classList.add('is-visible');
+      });
+    });
+    window.clearTimeout(link.paperiaHideTimer);
+    link.paperiaHideTimer = window.setTimeout(function () {
+      hideBubble(link);
+    }, visibleFor);
+  }
+
+  function bind() {
+    if (!window.jQuery) {
+      return;
+    }
+
+    window.jQuery(document.body).on('wc_cart_button_updated', function (event, button) {
+      showBubble(button);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind);
+  } else {
+    bind();
+  }
 })();

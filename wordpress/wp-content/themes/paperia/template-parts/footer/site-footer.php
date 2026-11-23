@@ -148,9 +148,25 @@ $paperia_has_social = (bool) array_filter( $paperia_social );
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
 				— <?php esc_html_e( 'تمامی حقوق محفوظ است.', 'paperia' ); ?>
 			</p>
-			<a class="site-footer__logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-				<?php echo paperia_get_brand_logo_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
-			</a>
+			<div class="site-footer__badges">
+				<a
+					class="site-footer__enamad"
+					referrerpolicy="origin"
+					target="_blank"
+					href="https://trustseal.enamad.ir/?id=521897&amp;Code=wavSPfdZR2UWpnm8pNWS3rdBPnL7wtIB"
+				>
+					<img
+						referrerpolicy="origin"
+						src="https://trustseal.enamad.ir/logo.aspx?id=521897&amp;Code=wavSPfdZR2UWpnm8pNWS3rdBPnL7wtIB"
+						alt=""
+						style="cursor:pointer"
+						code="wavSPfdZR2UWpnm8pNWS3rdBPnL7wtIB"
+					>
+				</a>
+				<a class="site-footer__logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+					<?php echo paperia_get_brand_logo_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+				</a>
+			</div>
 		</div>
 	</div>
 </footer>

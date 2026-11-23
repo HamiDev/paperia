@@ -6,8 +6,9 @@
 // center = primary menu, inline-end = account + search (+ mobile toggle).
 
 .site-header {
-  --header-pad-block: #{$space-3};
-  --header-logo-size: 4.5rem;
+  // Mobile bar is logo-driven; keep it compact so the hero stays visible.
+  --header-pad-block: #{$space-2};
+  --header-logo-size: 2.75rem;
 
   position: sticky;
   inset-block-start: 0;
@@ -20,10 +21,20 @@
     box-shadow 0.25s ease;
 
   &.is-scrolled {
-    --header-pad-block: #{$space-2};
-    --header-logo-size: 3.25rem;
+    --header-pad-block: #{$space-1};
+    --header-logo-size: 2.25rem;
     border-block-end-color: var(--color-border);
     box-shadow: 0 1px 0 color-mix(in srgb, var(--color-border) 80%, transparent);
+  }
+
+  @include respond-up($bp-md) {
+    --header-pad-block: #{$space-3};
+    --header-logo-size: 4.5rem;
+
+    &.is-scrolled {
+      --header-pad-block: #{$space-2};
+      --header-logo-size: 3.25rem;
+    }
   }
 }
 

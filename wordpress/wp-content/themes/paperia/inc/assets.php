@@ -28,11 +28,14 @@ function paperia_enqueue_assets() {
 		$paperia_styles_ver
 	);
 
+	$paperia_theme_js_path = PAPERIA_DIR . '/assets/js/theme.js';
+	$paperia_theme_js_ver  = file_exists( $paperia_theme_js_path ) ? (string) filemtime( $paperia_theme_js_path ) : PAPERIA_VERSION;
+
 	wp_enqueue_script(
 		'paperia-theme',
 		PAPERIA_URI . '/assets/js/theme.js',
 		array(),
-		PAPERIA_VERSION,
+		$paperia_theme_js_ver,
 		true
 	);
 
@@ -55,7 +58,10 @@ function paperia_enqueue_assets() {
 		true
 	);
 
-	if ( function_exists( 'is_product' ) && is_product() ) {
+	$paperia_is_product = function_exists( 'is_product' ) && is_product();
+	$paperia_is_cart    = function_exists( 'is_cart' ) && is_cart();
+
+	if ( $paperia_is_product || $paperia_is_cart ) {
 		$paperia_product_path = PAPERIA_DIR . '/assets/js/product.js';
 		$paperia_product_ver  = file_exists( $paperia_product_path ) ? (string) filemtime( $paperia_product_path ) : PAPERIA_VERSION;
 
@@ -64,6 +70,19 @@ function paperia_enqueue_assets() {
 			PAPERIA_URI . '/assets/js/product.js',
 			array(),
 			$paperia_product_ver,
+			true
+		);
+	}
+
+	if ( $paperia_is_cart ) {
+		$paperia_cart_path = PAPERIA_DIR . '/assets/js/cart.js';
+		$paperia_cart_ver  = file_exists( $paperia_cart_path ) ? (string) filemtime( $paperia_cart_path ) : PAPERIA_VERSION;
+
+		wp_enqueue_script(
+			'paperia-cart',
+			PAPERIA_URI . '/assets/js/cart.js',
+			array(),
+			$paperia_cart_ver,
 			true
 		);
 	}

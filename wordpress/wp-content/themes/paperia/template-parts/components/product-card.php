@@ -20,10 +20,25 @@ if ( ! $paperia_product || ! is_a( $paperia_product, 'WC_Product' ) ) {
 $paperia_permalink = $paperia_product->get_permalink();
 $paperia_name      = $paperia_product->get_name();
 $paperia_image_id  = $paperia_product->get_image_id();
-$paperia_regular  = $paperia_product->get_regular_price();
-$paperia_sale     = $paperia_product->get_sale_price();
-$paperia_on_sale  = $paperia_product->is_on_sale() && '' !== $paperia_sale && '' !== $paperia_regular;
-$paperia_discount = paperia_get_sale_percent( $paperia_product );
+$paperia_regular   = $paperia_product->get_regular_price();
+$paperia_sale      = $paperia_product->get_sale_price();
+$paperia_on_sale   = $paperia_product->is_on_sale() && '' !== $paperia_sale && '' !== $paperia_regular;
+$paperia_discount  = paperia_get_sale_percent( $paperia_product );
+
+/*
+ * A plain add-to-cart URL reloads the catalog and the browser returns to the top.
+ * WooCommerce's archive script adds the product in place when these classes are present.
+ */
+$paperia_ajax_cart = $paperia_product->supports( 'ajax_add_to_cart' )
+	&& 'yes' === get_option( 'woocommerce_enable_ajax_add_to_cart' );
+
+$paperia_cart_classes = array( 'button', 'product-card__cart' );
+
+if ( $paperia_ajax_cart ) {
+	$paperia_cart_classes[] = 'add_to_cart_button';
+	$paperia_cart_classes[] = 'ajax_add_to_cart';
+	$paperia_cart_classes[] = 'product_type_' . $paperia_product->get_type();
+}
 ?>
 <article class="product-card">
 	<a class="product-card__media" href="<?php echo esc_url( $paperia_permalink ); ?>">
@@ -71,11 +86,26 @@ $paperia_discount = paperia_get_sale_percent( $paperia_product );
 		</div>
 
 		<?php if ( $paperia_product->is_purchasable() && $paperia_product->is_in_stock() ) : ?>
+			<?php
+			$paperia_cart_attrs = array(
+				'data-quantity'    => '1',
+				'data-product_id'  => (string) $paperia_product->get_id(),
+				'data-product_sku' => $paperia_product->get_sku(),
+			);
+
+			if ( $paperia_ajax_cart ) {
+				if ( is_callable( array( $paperia_product, 'add_to_cart_success_message' ) ) ) {
+					$paperia_cart_attrs['data-success_message'] = wp_strip_all_tags( $paperia_product->add_to_cart_success_message() );
+				}
+
+				$paperia_cart_attrs['rel']  = 'nofollow';
+				$paperia_cart_attrs['role'] = 'button';
+			}
+			?>
 			<a
-				class="button product-card__cart"
+				class="<?php echo esc_attr( implode( ' ', $paperia_cart_classes ) ); ?>"
 				href="<?php echo esc_url( $paperia_product->add_to_cart_url() ); ?>"
-				data-quantity="1"
-				data-product_id="<?php echo esc_attr( (string) $paperia_product->get_id() ); ?>"
+				<?php echo wc_implode_html_attributes( $paperia_cart_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wc_implode_html_attributes() escapes each value. ?>
 			>
 				<span class="icon-ShoppingCartSimple" aria-hidden="true"></span>
 				<?php esc_html_e( 'افزودن به سبد', 'paperia' ); ?>

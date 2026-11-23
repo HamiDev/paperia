@@ -24,7 +24,11 @@
 @use 'pages/shop';
 @use 'pages/product';
 @use 'pages/account';
+@use 'pages/cart';
+@use 'pages/checkout';
+@use 'pages/order';
 @use 'pages/contact';
 @use 'pages/about';
+@use 'pages/error';
 @use 'utilities/helpers';
 @use 'utilities/spacing';

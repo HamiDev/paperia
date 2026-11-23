@@ -129,7 +129,10 @@ add_action( 'woocommerce_after_quantity_input_field', 'paperia_product_quantity_
  * @return void
  */
 function paperia_product_quantity_button( $step ) {
-	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+	$paperia_on_product = function_exists( 'is_product' ) && is_product();
+	$paperia_on_cart    = function_exists( 'is_cart' ) && is_cart();
+
+	if ( ! $paperia_on_product && ! $paperia_on_cart ) {
 		return;
 	}
 

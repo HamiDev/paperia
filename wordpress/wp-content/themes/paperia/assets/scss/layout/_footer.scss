@@ -118,6 +118,26 @@
   font-weight: 700;
 }
 
+.site-footer__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-3;
+}
+
+.site-footer__enamad {
+  display: inline-flex;
+  line-height: 0;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: 5rem;
+  }
+}
+
 .site-footer__logo-link {
   display: inline-flex;
   line-height: 0;
