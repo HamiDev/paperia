@@ -158,7 +158,7 @@ $floating-cart-peek: 1.85rem;
   height: $floating-cart-size;
   margin: 0;
   padding: 0 0.9rem;
-  border-radius: $radius-lg;
+  border-radius: $radius-lg 0 0 $radius-lg;
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-ui);

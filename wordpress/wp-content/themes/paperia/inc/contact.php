@@ -75,6 +75,95 @@ function paperia_get_contact_email() {
 }
 
 /**
+ * Postal address shown in the footer.
+ *
+ * @return string
+ */
+function paperia_get_contact_address() {
+	$address = get_theme_mod( 'paperia_contact_address', '' );
+
+	if ( is_string( $address ) && '' !== trim( $address ) ) {
+		return sanitize_text_field( $address );
+	}
+
+	if ( function_exists( 'get_field' ) ) {
+		$option = get_field( 'address', 'option' );
+
+		if ( is_string( $option ) && '' !== trim( $option ) ) {
+			return sanitize_text_field( $option );
+		}
+	}
+
+	return '';
+}
+
+/**
+ * Social profile URLs for the footer.
+ *
+ * Keys: instagram, telegram, linkedin, whatsapp.
+ *
+ * @return array<string, string>
+ */
+function paperia_get_social_links() {
+	$networks = array(
+		'instagram' => 'paperia_social_instagram',
+		'telegram'  => 'paperia_social_telegram',
+		'linkedin'  => 'paperia_social_linkedin',
+		'whatsapp'  => 'paperia_social_whatsapp',
+	);
+
+	$acf_keys = array(
+		'instagram' => 'social_instagram',
+		'telegram'  => 'social_telegram',
+		'linkedin'  => 'social_linkedin',
+		'whatsapp'  => 'social_whatsapp',
+	);
+
+	$links = array();
+
+	foreach ( $networks as $network => $mod_key ) {
+		$url = get_theme_mod( $mod_key, '' );
+
+		if ( ! is_string( $url ) || '' === trim( $url ) ) {
+			if ( function_exists( 'get_field' ) ) {
+				$option = get_field( $acf_keys[ $network ], 'option' );
+				$url    = is_string( $option ) ? $option : '';
+			} else {
+				$url = '';
+			}
+		}
+
+		$url = esc_url_raw( trim( $url ) );
+
+		if ( '' !== $url ) {
+			$links[ $network ] = $url;
+		}
+	}
+
+	/**
+	 * Filter footer social profile URLs.
+	 *
+	 * @param array<string, string> $links Network slug => URL.
+	 */
+	return apply_filters( 'paperia_social_links', $links );
+}
+
+/**
+ * Permalink for the contact page when it exists.
+ *
+ * @return string
+ */
+function paperia_get_contact_page_url() {
+	$page = get_page_by_path( 'contact-us' );
+
+	if ( $page instanceof WP_Post ) {
+		return get_permalink( $page );
+	}
+
+	return '';
+}
+
+/**
  * Illustration used beside the contact channels.
  *
  * @return array{url: string, alt: string, width: int, height: int}|array{}
