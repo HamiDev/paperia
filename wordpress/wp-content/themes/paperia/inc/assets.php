@@ -30,14 +30,30 @@ function paperia_enqueue_assets() {
 
 	$paperia_theme_js_path = PAPERIA_DIR . '/assets/js/theme.js';
 	$paperia_theme_js_ver  = file_exists( $paperia_theme_js_path ) ? (string) filemtime( $paperia_theme_js_path ) : PAPERIA_VERSION;
+	$paperia_theme_deps    = array();
+
+	if ( class_exists( 'WooCommerce' ) ) {
+		$paperia_theme_deps[] = 'jquery';
+	}
 
 	wp_enqueue_script(
 		'paperia-theme',
 		PAPERIA_URI . '/assets/js/theme.js',
-		array(),
+		$paperia_theme_deps,
 		$paperia_theme_js_ver,
 		true
 	);
+
+	if ( class_exists( 'WooCommerce' ) ) {
+		wp_localize_script(
+			'paperia-theme',
+			'paperiaFloatingCart',
+			array(
+				'addedMessage' => __( 'محصول %s به سبد خرید شما اضافه شد', 'paperia' ),
+				'cartLabel'    => __( 'سبد خرید (%d)', 'paperia' ),
+			)
+		);
+	}
 
 	wp_enqueue_script(
 		'lottie-web',

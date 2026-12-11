@@ -89,3 +89,62 @@ function paperia_cart_shipping_package_name( $name ) {
 	return __( 'آدرس', 'paperia' );
 }
 add_filter( 'woocommerce_shipping_package_name', 'paperia_cart_shipping_package_name' );
+
+/**
+ * Whether the floating cart peek control should render on this request.
+ *
+ * @return bool
+ */
+function paperia_should_render_floating_cart() {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return false;
+	}
+
+	if ( function_exists( 'is_cart' ) && is_cart() ) {
+		return false;
+	}
+
+	if ( function_exists( 'is_checkout' ) && is_checkout() ) {
+		return false;
+	}
+
+	return true;
+}
+
+/**
+ * Print the floating cart peek button before scripts close the document.
+ *
+ * @return void
+ */
+function paperia_render_floating_cart() {
+	if ( ! paperia_should_render_floating_cart() ) {
+		return;
+	}
+
+	get_template_part( 'template-parts/components/floating', 'cart' );
+}
+add_action( 'wp_footer', 'paperia_render_floating_cart' );
+
+/**
+ * Keep the floating cart count in sync after AJAX add-to-cart.
+ *
+ * Empty-state classes are toggled in theme.js so the toast node is preserved.
+ *
+ * @param array<string, string> $fragments Cart fragments keyed by CSS selector.
+ * @return array<string, string>
+ */
+function paperia_floating_cart_fragments( $fragments ) {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return $fragments;
+	}
+
+	$paperia_count = (int) WC()->cart->get_cart_contents_count();
+
+	$fragments['span.floating-cart__count'] = sprintf(
+		'<span class="floating-cart__count">%s</span>',
+		esc_html( number_format_i18n( $paperia_count ) )
+	);
+
+	return $fragments;
+}
+add_filter( 'woocommerce_add_to_cart_fragments', 'paperia_floating_cart_fragments' );

@@ -1,0 +1,116 @@
+@use '../abstracts/variables' as *;
+
+$floating-cart-size: 3.25rem;
+$floating-cart-peek: 0.55rem;
+
+.floating-cart {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  bottom: $space-6;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: $space-2;
+  max-width: min(22rem, calc(100vw - #{$space-4}));
+  transform: translateX(calc(-100% + #{$floating-cart-peek}));
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.floating-cart.is-empty {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.floating-cart:not(.is-empty):hover,
+.floating-cart:not(.is-empty):focus-within,
+.floating-cart.is-revealed {
+  transform: translateX(0);
+}
+
+.floating-cart__button {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  order: 0;
+  width: $floating-cart-size;
+  height: $floating-cart-size;
+  border-radius: 0 $radius-md $radius-md 0;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgb(40 150 108 / 28%);
+  transition: background 0.2s ease;
+}
+
+.floating-cart__button:hover,
+.floating-cart__button:focus-visible {
+  background: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
+}
+
+.floating-cart__icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.floating-cart__count {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: $radius-pill;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgb(44 51 56 / 12%);
+}
+
+.floating-cart__toast {
+  order: 1;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  border-radius: $radius-sm;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: 0 8px 20px rgb(44 51 56 / 12%);
+  opacity: 0;
+  transform: translateX(-0.4rem);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.floating-cart__toast.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.floating-cart__toast[hidden] {
+  display: none;
+}
+
+.product-card a.added_to_cart.wc-forward {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-cart,
+  .floating-cart__toast {
+    transition: none;
+  }
+}
+
