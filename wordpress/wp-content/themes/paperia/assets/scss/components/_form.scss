@@ -143,16 +143,37 @@ select {
 .woocommerce-Button:focus-visible,
 .woocommerce-button.button:hover,
 .woocommerce-button.button:focus-visible,
+.woocommerce button.button:hover,
+.woocommerce button.button:focus-visible,
 .woocommerce a.button:hover,
-.woocommerce a.button:focus-visible {
+.woocommerce a.button:focus-visible,
+.woocommerce input.button:hover,
+.woocommerce input.button:focus-visible {
   background: var(--color-accent-hover);
   color: var(--color-accent-contrast);
   transform: translateY(-1px);
 }
 
+// Override WooCommerce .button.alt purple (#7f54b3) defaults.
 .woocommerce form .button.alt,
+.woocommerce button.button.alt,
+.woocommerce a.button.alt,
+.woocommerce input.button.alt,
 .woocommerce-button--alt {
   background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.woocommerce form .button.alt:hover,
+.woocommerce form .button.alt:focus-visible,
+.woocommerce button.button.alt:hover,
+.woocommerce button.button.alt:focus-visible,
+.woocommerce a.button.alt:hover,
+.woocommerce a.button.alt:focus-visible,
+.woocommerce input.button.alt:hover,
+.woocommerce input.button.alt:focus-visible {
+  background: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
 }
 
 .woocommerce .form-row-first,
