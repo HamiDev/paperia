@@ -325,6 +325,7 @@ body {
 }
 
 .site-header__account,
+.site-header__cart,
 .site-header__search-toggle,
 .site-header__menu-toggle,
 .site-header__search-submit {
@@ -347,6 +348,7 @@ body {
   transition: height 0.25s ease;
 }
 .site-header.is-scrolled .site-header__account,
+.site-header.is-scrolled .site-header__cart,
 .site-header.is-scrolled .site-header__search-toggle,
 .site-header.is-scrolled .site-header__menu-toggle,
 .site-header.is-scrolled .site-header__search-submit {

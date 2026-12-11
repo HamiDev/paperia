@@ -96,6 +96,24 @@ function paperia_get_account_url() {
 }
 
 /**
+ * Cart URL for the site header.
+ *
+ * Prefers the WooCommerce cart page; otherwise the shop or home URL.
+ *
+ * @return string
+ */
+function paperia_get_cart_url() {
+	if ( function_exists( 'wc_get_cart_url' ) ) {
+		$url = wc_get_cart_url();
+		if ( is_string( $url ) && '' !== $url ) {
+			return $url;
+		}
+	}
+
+	return paperia_get_shop_url();
+}
+
+/**
  * Root-relative URL for the shared brand Lottie file.
  *
  * @return string

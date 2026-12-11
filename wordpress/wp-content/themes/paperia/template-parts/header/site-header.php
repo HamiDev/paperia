@@ -1,6 +1,6 @@
 <?php
 /**
- * Site header chrome (logo, primary menu, account, search).
+ * Site header chrome (logo, primary menu, account, cart, search).
  *
  * Concept: get_template_part() loads this into header.php. One sticky row —
  * brand at inline-start (right in RTL), menu centered, actions at inline-end.
@@ -16,6 +16,8 @@ $paperia_account_url   = paperia_get_account_url();
 $paperia_account_label = is_user_logged_in()
 	? __( 'حساب من', 'paperia' )
 	: __( 'ورود', 'paperia' );
+$paperia_cart_url      = paperia_get_cart_url();
+$paperia_cart_label    = __( 'سبد خرید', 'paperia' );
 ?>
 <header class="site-header" role="banner" data-site-header>
 	<div class="site-header__inner">
@@ -57,6 +59,14 @@ $paperia_account_label = is_user_logged_in()
 			>
 				<span class="icon-UserCircle" aria-hidden="true"></span>
 				<span class="site-header__account-label"><?php echo esc_html( $paperia_account_label ); ?></span>
+			</a>
+
+			<a
+				class="site-header__cart"
+				href="<?php echo esc_url( $paperia_cart_url ); ?>"
+				aria-label="<?php echo esc_attr( $paperia_cart_label ); ?>"
+			>
+				<span class="icon-ShoppingCart" aria-hidden="true"></span>
 			</a>
 
 			<button
