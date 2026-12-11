@@ -41,5 +41,8 @@ $paperia_count_label = sprintf(
 		<span class="icon-ShoppingCartSimple floating-cart__icon" aria-hidden="true"></span>
 		<span class="floating-cart__count"><?php echo esc_html( number_format_i18n( $paperia_count ) ); ?></span>
 	</a>
+	<span class="floating-cart__tooltip" aria-hidden="true">
+		<?php esc_html_e( 'مشاهده سبد خرید', 'paperia' ); ?>
+	</span>
 	<p class="floating-cart__toast" data-floating-cart-toast role="status" aria-live="polite" hidden></p>
 </div>

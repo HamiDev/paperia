@@ -1,7 +1,35 @@
 @use '../abstracts/variables' as *;
 
-$floating-cart-size: 3.25rem;
-$floating-cart-peek: 0.55rem;
+$floating-cart-size: 4.5rem;
+$floating-cart-peek: 1.85rem;
+
+@keyframes floating-cart-bell {
+  0%,
+  88%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  90% {
+    transform: rotate(16deg);
+  }
+
+  92% {
+    transform: rotate(-14deg);
+  }
+
+  94% {
+    transform: rotate(12deg);
+  }
+
+  96% {
+    transform: rotate(-8deg);
+  }
+
+  98% {
+    transform: rotate(4deg);
+  }
+}
 
 .floating-cart {
   position: fixed;
@@ -37,9 +65,9 @@ $floating-cart-peek: 0.55rem;
   order: 0;
   width: $floating-cart-size;
   height: $floating-cart-size;
-  border-radius: 0 $radius-md $radius-md 0;
+  border-radius: 0 $radius-lg $radius-lg 0;
   background: var(--color-accent);
-  color: var(--color-accent-contrast);
+  color: #ffffff;
   text-decoration: none;
   box-shadow: 0 10px 24px rgb(40 150 108 / 28%);
   transition: background 0.2s ease;
@@ -48,45 +76,95 @@ $floating-cart-peek: 0.55rem;
 .floating-cart__button:hover,
 .floating-cart__button:focus-visible {
   background: var(--color-accent-hover);
-  color: var(--color-accent-contrast);
+  color: #ffffff;
 }
 
-.floating-cart__icon {
-  font-size: 1.35rem;
+.floating-cart__icon,
+.floating-cart__icon::before {
+  color: #ffffff;
+  font-size: 1.85rem;
   line-height: 1;
 }
 
 .floating-cart__count {
   position: absolute;
-  top: -0.35rem;
-  right: -0.35rem;
+  top: -0.4rem;
+  right: -0.4rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.35rem;
-  height: 1.35rem;
-  padding: 0 0.3rem;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.35rem;
   border-radius: $radius-pill;
   background: var(--color-surface);
-  color: var(--color-accent);
+  color: var(--color-danger);
   font-family: var(--font-ui);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 2px 8px rgb(44 51 56 / 12%);
+  box-shadow:
+    0 0 0 1px rgb(44 51 56 / 8%),
+    0 2px 6px rgb(44 51 56 / 18%),
+    0 4px 12px rgb(44 51 56 / 16%);
+  transform-origin: 50% 0;
 }
 
-.floating-cart__toast {
-  order: 1;
-  margin: 0;
-  padding: 0.45rem 0.75rem;
-  border-radius: $radius-sm;
+.floating-cart:not(.is-empty) .floating-cart__count {
+  animation: floating-cart-bell 5s ease-in-out infinite;
+}
+
+.floating-cart__tooltip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + #{$space-2});
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: $floating-cart-size;
+  padding: 0 0.9rem;
+  border-radius: $radius-lg;
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-ui);
   font-size: 0.8rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgb(44 51 56 / 12%);
+  opacity: 0;
+  transform: translateY(-50%) translateX(-0.35rem);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.floating-cart:not(.is-empty):hover .floating-cart__tooltip,
+.floating-cart:not(.is-empty):focus-within .floating-cart__tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.floating-cart:has(.floating-cart__toast.is-visible) .floating-cart__tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) translateX(-0.35rem);
+}
+
+.floating-cart__toast {
+  display: flex;
+  align-items: center;
+  order: 1;
+  box-sizing: border-box;
+  height: $floating-cart-size;
+  margin: 0;
+  padding: 0 0.9rem;
+  border-radius: $radius-lg;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
   box-shadow: 0 8px 20px rgb(44 51 56 / 12%);
   opacity: 0;
   transform: translateX(-0.4rem);
@@ -109,8 +187,13 @@ $floating-cart-peek: 0.55rem;
 
 @media (prefers-reduced-motion: reduce) {
   .floating-cart,
+  .floating-cart__tooltip,
   .floating-cart__toast {
     transition: none;
+  }
+
+  .floating-cart:not(.is-empty) .floating-cart__count {
+    animation: none;
   }
 }
 
