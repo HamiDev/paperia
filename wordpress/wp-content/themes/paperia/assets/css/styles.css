@@ -7832,9 +7832,21 @@ select {
   color: var(--color-text);
   list-style: none;
 }
+.product-page .woocommerce-message li,
+.product-page .woocommerce-info li,
+.product-page .woocommerce-error li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-page .woocommerce-info {
+  border-inline-start-color: color-mix(in srgb, var(--color-pastel-blue) 40%, #1565c0);
+  background: var(--color-pastel-blue);
+}
 
 .product-page .woocommerce-error {
-  border-inline-start-color: #b42318;
+  border-inline-start-color: var(--color-danger);
   background: var(--color-pastel-pink);
 }
 
@@ -9308,11 +9320,24 @@ mark.order-status {
   content: none;
   display: none;
 }
+.woocommerce .woocommerce-message li,
+.woocommerce .woocommerce-info li,
+.woocommerce .woocommerce-error li,
+.woocommerce-page .woocommerce-message li,
+.woocommerce-page .woocommerce-info li,
+.woocommerce-page .woocommerce-error li,
+.woocommerce-notices-wrapper .woocommerce-message li,
+.woocommerce-notices-wrapper .woocommerce-info li,
+.woocommerce-notices-wrapper .woocommerce-error li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
 .woocommerce .woocommerce-info,
 .woocommerce-page .woocommerce-info,
 .woocommerce-notices-wrapper .woocommerce-info {
-  background: linear-gradient(135deg, var(--color-pastel-mint) 0%, var(--color-hero-bg) 100%);
+  background: var(--color-pastel-blue);
 }
 
 .woocommerce .woocommerce-error,

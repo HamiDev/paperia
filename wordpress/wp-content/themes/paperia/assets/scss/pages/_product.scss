@@ -42,10 +42,21 @@
   background: var(--color-pastel-mint);
   color: var(--color-text);
   list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.product-page .woocommerce-info {
+  border-inline-start-color: color-mix(in srgb, var(--color-pastel-blue) 40%, #1565c0);
+  background: var(--color-pastel-blue);
 }
 
 .product-page .woocommerce-error {
-  border-inline-start-color: #b42318;
+  border-inline-start-color: var(--color-danger);
   background: var(--color-pastel-pink);
 }
 

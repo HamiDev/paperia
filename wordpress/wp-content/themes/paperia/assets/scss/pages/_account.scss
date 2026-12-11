@@ -922,13 +922,18 @@ mark.order-status {
     content: none;
     display: none;
   }
+
+  li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 }
 
 .woocommerce .woocommerce-info,
 .woocommerce-page .woocommerce-info,
 .woocommerce-notices-wrapper .woocommerce-info {
-  background:
-    linear-gradient(135deg, var(--color-pastel-mint) 0%, var(--color-hero-bg) 100%);
+  background: var(--color-pastel-blue);
 }
 
 .woocommerce .woocommerce-error,
